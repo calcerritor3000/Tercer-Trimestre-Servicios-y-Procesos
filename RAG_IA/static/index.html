@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG + IA</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>RAG + IA</h1>
+      <p class="subtitle">
+        Primero el RAG recupera chunks crudos → luego la IA (Ollama) los convierte en respuesta humana.
+      </p>
+
+      <section class="card">
+        <h2>1) Entrenar (RAG → ChromaDB)</h2>
+        <form id="trainForm">
+          <input type="file" id="fileInput" accept=".txt" required />
+          <button type="submit" class="secondary">Subir y entrenar</button>
+        </form>
+        <p id="trainMsg"></p>
+      </section>
+
+      <section class="card">
+        <h2>2) Preguntar (RAG + IA)</h2>
+        <form id="askForm">
+          <input type="text" id="questionInput" placeholder="Ej: Resume el documento en lenguaje sencillo" required />
+          <button type="submit">Preguntar a la IA</button>
+        </form>
+        <p id="askError"></p>
+      </section>
+
+      <section class="card ia" id="iaBox" style="display: none">
+        <span class="badge badge-ia">IA — respuesta humana</span>
+        <h2>Lo que ve el usuario final</h2>
+        <p class="human-answer" id="humanAnswer"></p>
+        <p class="model" id="modelName"></p>
+      </section>
+
+      <section class="card rag" id="ragBox" style="display: none">
+        <span class="badge badge-rag">RAG — chunks crudos</span>
+        <h2>Lo que recupera ChromaDB (no se muestra al usuario final)</h2>
+        <ol class="chunks" id="chunksList"></ol>
+      </section>
+
+      <p class="links">API tecnica: <a href="/docs">/docs</a></p>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

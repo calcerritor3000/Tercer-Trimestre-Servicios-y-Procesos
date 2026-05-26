@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios y procesos</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      h1 { color: #38bdf8; }
+      h2 { color: #94a3b8; font-size: 1rem; margin-top: 28px; }
+      a { color: #7dd3fc; font-size: 1.05rem; word-break: break-all; }
+      a:hover { color: #bae6fd; }
+      li { margin: 16px 0; list-style: none; padding: 14px; background: #1e293b; border-radius: 10px; border: 1px solid #334155; }
+      .ok { color: #4ade80; font-size: 0.9rem; }
+      .warn { color: #fbbf24; font-size: 0.88rem; display: block; margin-top: 6px; }
+      code { background: #0f172a; padding: 2px 6px; border-radius: 4px; }
+      pre { background: #1e293b; padding: 14px; border-radius: 8px; overflow: auto; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Programación de servicios y procesos</h1>
+    <p class="warn">Cada API necesita su terminal con <code>run.ps1</code>. CSS3D también: <code>cd CSS3D</code> → <code>.\run.ps1</code></p>
+
+    <ul>
+      <li>
+        <strong>1. RAG</strong> — ChromaDB + chunks (puerto 8001)
+        <br />
+        <a href="http://127.0.0.1:8001/" target="_blank" rel="noopener">http://127.0.0.1:8001/</a> (solo chunks, sin IA)
+        <br />
+        <a href="http://127.0.0.1:8001/docs" target="_blank" rel="noopener" style="font-size:0.95rem">http://127.0.0.1:8001/docs</a>
+        <span class="warn">Terminal: <code>cd RAG</code> → <code>.\run.ps1</code></span>
+      </li>
+
+      <li>
+        <strong>2. RAG + IA</strong> — chunks + Ollama (puerto 8000)
+        <br />
+        <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">http://127.0.0.1:8000/</a> (interfaz IA)
+        <br />
+        <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener" style="font-size:0.95rem">http://127.0.0.1:8000/docs</a> (API)
+        <span class="warn">Terminal: <code>cd RAG_IA</code> → <code>.\run.ps1</code> — requiere Ollama</span>
+      </li>
+
+      <li>
+        <strong>3. RAG empaquetado</strong> — Flask (puerto 5000)
+        <br />
+        <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener">http://127.0.0.1:5000/</a>
+        <span class="warn">Terminal: <code>cd RAG_empaquetado</code> → <code>.\run.ps1</code> — si falla, prueba :5001</span>
+      </li>
+
+      <li>
+        <strong>4. CSS3D</strong> — Pipeline RAG + IA en 3D (puerto 5500)
+        <br />
+        <a href="http://127.0.0.1:5500/index.html" target="_blank" rel="noopener">http://127.0.0.1:5500/index.html</a>
+        <span class="warn">Terminal: <code>cd CSS3D</code> → <code>.\run.ps1</code> (deja la terminal abierta)</span>
+        <br />
+        <a href="CSS3D/index.html" style="font-size: 0.95rem;">Abrir archivo local CSS3D/index.html</a>
+        <span class="warn">Solo si no arranca el servidor — mejor usar el enlace de arriba</span>
+      </li>
+    </ul>
+
+    <h2>Arrancar todo (4 terminales PowerShell)</h2>
+    <pre>cd "C:\Users\PC\Desktop\Servicios y procesos\RAG"
+.\run.ps1
+
+cd "C:\Users\PC\Desktop\Servicios y procesos\RAG_IA"
+.\run.ps1
+
+cd "C:\Users\PC\Desktop\Servicios y procesos\RAG_empaquetado"
+.\run.ps1
+
+cd "C:\Users\PC\Desktop\Servicios y procesos\CSS3D"
+.\run.ps1</pre>
+  </body>
+</html>

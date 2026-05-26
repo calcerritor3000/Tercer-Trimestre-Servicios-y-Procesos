@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Bases de datos locales (se generan al ejecutar)
+**/chroma_db/
+
+# Archivos sueltos antiguos en la raiz
+/app.py
+/rag_service.py
+/requirements.txt
+/run.ps1
+
+# IDE / sistema
+.cursor/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Modelos/cache (muy pesados, se descargan solos)
+.cache/

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuChat — Tu asistente personal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">📚</span>
+        <div>
+          <strong>DocuChat</strong>
+          <small>RAG empaquetado · Flask</small>
+        </div>
+      </div>
+      <span class="pill">Para cualquier usuario</span>
+    </header>
+
+    <main class="layout">
+      <aside class="help-panel">
+        <h2>¿Cómo funciona?</h2>
+        <ol class="steps-help">
+          <li>Subes un documento de texto (.txt)</li>
+          <li>El sistema aprende tu contenido</li>
+          <li>Haces preguntas en lenguaje normal</li>
+          <li>Recibes una respuesta clara, sin tecnicismos</li>
+        </ol>
+        <p class="note">No necesitas saber programar. Solo subir archivo y preguntar.</p>
+      </aside>
+
+      <section class="workspace">
+        {% if train_error %}
+        <div class="alert alert-error">{{ train_error }}</div>
+        {% endif %}
+        {% if ask_error %}
+        <div class="alert alert-error">{{ ask_error }}</div>
+        {% endif %}
+        {% if train_ok %}
+        <div class="alert alert-success">{{ train_ok }}</div>
+        {% endif %}
+
+        <article class="step-card step-upload">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h2>Sube tu documento</h2>
+          </div>
+          <p class="step-desc">Elige un archivo .txt con la informacion que quieres consultar.</p>
+          <form action="/train" method="post" enctype="multipart/form-data" class="upload-form">
+            <label class="dropzone">
+              <input type="file" name="file" accept=".txt" required />
+              <span class="dropzone-text">Haz clic o arrastra tu .txt aqui</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Crear mi asistente</button>
+          </form>
+          {% if chunks_count %}
+          <div class="stat-box">
+            <span class="stat-value">{{ chunks_count }}</span>
+            <span class="stat-label">fragmentos aprendidos</span>
+            {% if source_name %}<span class="stat-file">Archivo: {{ source_name }}</span>{% endif %}
+          </div>
+          {% endif %}
+        </article>
+
+        <article class="step-card step-chat">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h2>Haz tu pregunta</h2>
+          </div>
+          <p class="step-desc">Pregunta como si hablaras con una persona. Ejemplo: «¿De que trata el texto?»</p>
+          <form action="/ask" method="post" class="chat-form">
+            <textarea
+              name="question"
+              rows="3"
+              placeholder="Escribe aqui tu pregunta..."
+              required
+            >{{ question or '' }}</textarea>
+            <button type="submit" class="btn btn-accent">Obtener respuesta</button>
+          </form>
+        </article>
+
+        {% if answer %}
+        <article class="answer-panel">
+          <div class="chat-bubble">
+            <span class="bubble-label">Respuesta para ti</span>
+            <p class="bubble-text">{{ answer }}</p>
+          </div>
+          <p class="meta-line">Generado con asistencia de IA{% if model %} · {{ model }}{% endif %}</p>
+        </article>
+        {% endif %}
+
+        {% if raw_chunks %}
+        <details class="tech-details">
+          <summary>Ver fragmentos tecnicos del documento (opcional)</summary>
+          <p class="tech-hint">Esto es lo que el RAG recupera internamente. El usuario normal no lo ve.</p>
+          <ul class="chunk-list">
+            {% for chunk in raw_chunks %}
+            <li>{{ chunk }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+      </section>
+    </main>
+
+    <footer class="footer">
+      Proyecto RAG empaquetado — Interfaz Flask para entrenar tu propio asistente sin codigo.
+    </footer>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
